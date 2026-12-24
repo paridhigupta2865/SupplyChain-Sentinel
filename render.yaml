@@ -1,0 +1,32 @@
+# Render Blueprint for SupplyChain Sentinel Backend + Managed PostgreSQL
+# EXPLORE / EXTEND: Update CORS_ORIGINS with your deployed Vercel domain.
+services:
+  - type: web
+    name: supplychain-sentinel-api
+    env: python
+    rootDir: backend
+    plan: free
+    buildCommand: pip install -r requirements.txt && python -m app.ml.generate_data && python -m app.ml.train
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: supplychain-sentinel-db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ENVIRONMENT
+        value: production
+      - key: CORS_ORIGINS
+        value: https://your-vercel-app.vercel.app
+      - key: LLM_PROVIDER
+        value: none
+      - key: LLM_API_KEY
+        sync: false
+
+databases:
+  - name: supplychain-sentinel-db
+    plan: free
+    databaseName: supplychain_sentinel
+    user: sentinel

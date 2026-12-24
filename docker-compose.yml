@@ -1,0 +1,24 @@
+# SupplyChain Sentinel
+# Root environment, Docker Compose for PostgreSQL + pgvector, and Render blueprint
+
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: sentinel_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: sentinel
+      POSTGRES_PASSWORD: sentinel_dev_password
+      POSTGRES_DB: supplychain_sentinel
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sentinel -d supplychain_sentinel"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  pgdata:

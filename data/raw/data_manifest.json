@@ -1,0 +1,8 @@
+{
+  "dataset_type": "SYNTHETIC",
+  "rows": 2400,
+  "target_column": "disrupted_next_90d",
+  "positive_rate": 0.6058,
+  "seed": 42,
+  "notes": "Synthetic benchmark dataset generated for reproducible ML training and SHAP integration. Replace with real ERP/procurement disruption logs before making production sourcing decisions."
+}
