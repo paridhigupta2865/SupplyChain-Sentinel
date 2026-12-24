@@ -3,7 +3,7 @@
 services:
   - type: web
     name: supplychain-sentinel-api
-    env: python
+    runtime: python
     rootDir: backend
     plan: free
     buildCommand: pip install -r requirements.txt && python -m app.ml.generate_data && python -m app.ml.train
@@ -11,22 +11,16 @@ services:
     healthCheckPath: /api/v1/health
     envVars:
       - key: DATABASE_URL
-        fromDatabase:
-          name: supplychain-sentinel-db
-          property: connectionString
+        sync: false
       - key: SECRET_KEY
         generateValue: true
       - key: ENVIRONMENT
         value: production
       - key: CORS_ORIGINS
-        value: https://your-vercel-app.vercel.app
+        sync: false
       - key: LLM_PROVIDER
-        value: none
+        value: gemini
+      - key: LLM_MODEL
+        value: gemini-3.6-flash
       - key: LLM_API_KEY
         sync: false
-
-databases:
-  - name: supplychain-sentinel-db
-    plan: free
-    databaseName: supplychain_sentinel
-    user: sentinel
